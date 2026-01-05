@@ -15,7 +15,7 @@ const SERVER_ADDR = "127.0.0.1:4000"
 func main() {
 	conn, err := net.Dial("tcp", SERVER_ADDR)
 	if err != nil {
-		fmt.Println(red("error: cannot connect to server"))
+		fmt.Println(red("SERVER IS BUSY"))
 		return
 	}
 	defer conn.Close()
@@ -23,7 +23,7 @@ func main() {
 	reader := bufio.NewReader(conn)
 	writer := bufio.NewWriter(conn)
 
-	// ---- Detect SERVER IS BUSY (non-blocking) ----
+	// ---- Detect SERVER IS BUSY BEFORE ANY OUTPUT ----
 	_ = conn.SetReadDeadline(time.Now().Add(50 * time.Millisecond))
 	line, err := reader.ReadString('\n')
 	_ = conn.SetReadDeadline(time.Time{}) // clear deadline
@@ -35,11 +35,11 @@ func main() {
 			return
 		}
 	}
-	// --------------------------------------------
+	// ------------------------------------------------
 
+	// ONLY now we print UI
 	rl, err := readline.New(prompt(true))
 	if err != nil {
-		fmt.Println("error: failed to start CLI")
 		return
 	}
 	defer rl.Close()
@@ -50,7 +50,6 @@ func main() {
 	for {
 		input, err := rl.Readline()
 		if err != nil {
-			fmt.Println("bye")
 			return
 		}
 
@@ -62,7 +61,6 @@ func main() {
 		upper := strings.ToUpper(input)
 
 		if upper == "EXIT" {
-			fmt.Println("bye")
 			return
 		}
 
