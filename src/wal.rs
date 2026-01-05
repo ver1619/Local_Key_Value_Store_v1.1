@@ -5,6 +5,8 @@ use std::time::{Duration, Instant};
 
 use crate::store::Store;
 
+//WAL
+
 #[derive(Serialize, Deserialize)]
 struct WalEntry {
     op: String,

@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
 
+//Store Logic
 #[derive(Serialize, Deserialize)]
 pub struct Store {
     data: BTreeMap<String, String>,

@@ -3,6 +3,8 @@ use std::io::Write;
 
 use crate::store::Store;
 
+//JSON
+
 const TMP_FILE: &str = "data.json.tmp";
 
 pub fn save_snapshot(store: &Store, path: &str) -> std::io::Result<()> {

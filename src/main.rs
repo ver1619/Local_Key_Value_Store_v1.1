@@ -118,7 +118,7 @@ fn main() {
                 if current >= MAX_CLIENTS {
                     let _ = stream.write_all(b"SERVER IS BUSY\n\n");
                     let _ = stream.flush();
-                    drop(stream); // hard reject
+                    drop(stream); // REJECT
                     continue;
                 }
 
@@ -145,5 +145,5 @@ fn main() {
         let _ = wal.flush();
     }
 
-    println!("Server stopped cleanly.");
+    println!("Server stopped cleanly."); //SERVER STOPPED 
 }

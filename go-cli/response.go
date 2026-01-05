@@ -19,7 +19,7 @@ func readResponse(reader *bufio.Reader) {
 
 		line = strings.TrimSpace(line)
 
-		// Blank line = end of response (ONLY rule)
+		// Blank line = end of response
 		if line == "" {
 			break
 		}
@@ -32,7 +32,7 @@ func readResponse(reader *bufio.Reader) {
 		return
 	}
 
-	// Multi-line response (future-proof)
+	// Multi-line response
 	if len(lines) > 1 {
 		fmt.Printf("%d results:\n", len(lines))
 		for _, l := range lines {

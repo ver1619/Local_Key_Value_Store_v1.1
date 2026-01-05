@@ -23,7 +23,7 @@ func main() {
 	reader := bufio.NewReader(conn)
 	writer := bufio.NewWriter(conn)
 
-	// ---- Detect SERVER IS BUSY BEFORE ANY OUTPUT ----
+	// ---- SERVER ----
 	_ = conn.SetReadDeadline(time.Now().Add(50 * time.Millisecond))
 	line, err := reader.ReadString('\n')
 	_ = conn.SetReadDeadline(time.Time{}) // clear deadline
@@ -37,7 +37,7 @@ func main() {
 	}
 	// ------------------------------------------------
 
-	// ONLY now we print UI
+	// UI
 	rl, err := readline.New(prompt(true))
 	if err != nil {
 		return

@@ -10,30 +10,30 @@ func parseCommand(input string) (string, error) {
 	upper := strings.ToUpper(input)
 
 	switch {
-	case strings.HasPrefix(upper, "PUT "):
+	case strings.HasPrefix(upper, "PUT "): //PUT
 		return parsePut(input)
 
-	case strings.HasPrefix(upper, "GET "):
+	case strings.HasPrefix(upper, "GET "): //GET
 		parts := strings.Fields(input)
 		if len(parts) != 2 {
 			return "", fmt.Errorf("GET <key>")
 		}
 		return input, nil
 
-	case strings.HasPrefix(upper, "DELETE "):
+	case strings.HasPrefix(upper, "DELETE "): //DELETE
 		parts := strings.Fields(input)
 		if len(parts) != 2 {
 			return "", fmt.Errorf("DELETE <key>")
 		}
 		return input, nil
 
-	case upper == "SAVE":
+	case upper == "SAVE": //SAVE
 		return "SAVE", nil
 
-	case upper == "HELP":
+	case upper == "HELP": //HELP
 		return "HELP", nil
 
-	case upper == "EXIT":
+	case upper == "EXIT": //EXIT
 		return "EXIT", nil
 
 	default:

@@ -1,5 +1,7 @@
 package main
 
+//UI Text Colors
+
 const (
 	Reset  = "\033[0m"
 	Yellow = "\033[33m"
