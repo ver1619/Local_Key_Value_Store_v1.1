@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use crate::store::Store;
 
-//WAL
+//WAL - Write-Ahead Log
 
 #[derive(Serialize, Deserialize)]
 struct WalEntry {
@@ -23,6 +23,7 @@ pub struct Wal {
 }
 
 impl Wal {
+    //Opens/Creates the WAL file
     pub fn open(path: &str) -> std::io::Result<Self> {
         let file = OpenOptions::new().create(true).append(true).open(path)?;
 
@@ -35,6 +36,7 @@ impl Wal {
         })
     }
 
+    //APPEND(PUT, DELETE) -> Buffer -> Flush -> Append to WAL -> Sync WAL
     pub fn append_put(&mut self, key: &str, value: &str) -> std::io::Result<()> {
         let entry = WalEntry {
             op: "PUT".to_string(),
@@ -79,6 +81,7 @@ impl Wal {
     }
 }
 
+//Replays WAL to in-memory store
 pub fn replay_wal(path: &str, store: &mut Store) -> std::io::Result<()> {
     let file = File::open(path)?;
     let reader = BufReader::new(file);

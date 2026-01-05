@@ -3,7 +3,7 @@ use std::io::Write;
 
 use crate::store::Store;
 
-//JSON
+//Snapshot persistence layer
 
 const TMP_FILE: &str = "data.json.tmp";
 

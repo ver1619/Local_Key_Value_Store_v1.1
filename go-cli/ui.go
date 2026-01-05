@@ -1,6 +1,7 @@
 package main
 
-//UI Text Colors
+//Terminal UI
+//ANSI color codes
 
 const (
 	Reset  = "\033[0m"

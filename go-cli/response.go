@@ -7,6 +7,8 @@ import (
 	"strings"
 )
 
+//Response handler for CLI
+
 func readResponse(reader *bufio.Reader) {
 	var lines []string
 
@@ -27,7 +29,7 @@ func readResponse(reader *bufio.Reader) {
 		lines = append(lines, line)
 	}
 
-	// Print response
+	// No response
 	if len(lines) == 0 {
 		return
 	}

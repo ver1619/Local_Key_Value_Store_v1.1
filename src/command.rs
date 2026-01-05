@@ -2,8 +2,7 @@ use crate::snapshot::save_snapshot;
 use crate::store::Store;
 use crate::wal::Wal;
 
-//Command logic
-
+//Logical Validation and Execution Layer for Commands
 #[derive(Debug)]
 pub enum Command {
     Put { key: String, value: String },

@@ -5,35 +5,39 @@ import (
 	"strings"
 )
 
+// Command parsing layer for the CLI
+//Does NOT execute commands
+//Responsible for only syntax validation
+
 func parseCommand(input string) (string, error) {
 	input = strings.TrimSpace(input)
 	upper := strings.ToUpper(input)
 
 	switch {
-	case strings.HasPrefix(upper, "PUT "): //PUT
+	case strings.HasPrefix(upper, "PUT "):
 		return parsePut(input)
 
-	case strings.HasPrefix(upper, "GET "): //GET
+	case strings.HasPrefix(upper, "GET "):
 		parts := strings.Fields(input)
 		if len(parts) != 2 {
 			return "", fmt.Errorf("GET <key>")
 		}
 		return input, nil
 
-	case strings.HasPrefix(upper, "DELETE "): //DELETE
+	case strings.HasPrefix(upper, "DELETE "):
 		parts := strings.Fields(input)
 		if len(parts) != 2 {
 			return "", fmt.Errorf("DELETE <key>")
 		}
 		return input, nil
 
-	case upper == "SAVE": //SAVE
+	case upper == "SAVE":
 		return "SAVE", nil
 
-	case upper == "HELP": //HELP
+	case upper == "HELP":
 		return "HELP", nil
 
-	case upper == "EXIT": //EXIT
+	case upper == "EXIT":
 		return "EXIT", nil
 
 	default:

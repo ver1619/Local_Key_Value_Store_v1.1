@@ -23,7 +23,7 @@ func main() {
 	reader := bufio.NewReader(conn)
 	writer := bufio.NewWriter(conn)
 
-	// ---- SERVER ----
+	// ---- SERVER RESPONSE ----
 	_ = conn.SetReadDeadline(time.Now().Add(50 * time.Millisecond))
 	line, err := reader.ReadString('\n')
 	_ = conn.SetReadDeadline(time.Time{}) // clear deadline
@@ -35,9 +35,8 @@ func main() {
 			return
 		}
 	}
-	// ------------------------------------------------
 
-	// UI
+	// CLI UI
 	rl, err := readline.New(prompt(true))
 	if err != nil {
 		return
@@ -65,7 +64,12 @@ func main() {
 		}
 
 		if upper == "HELP" {
-			showHelp()
+			fmt.Println(blue("PUT <key> : <value>") + "    store or overwrite a value")
+			fmt.Println(blue("GET <key>") + "              retrieve a single value")
+			fmt.Println(blue("DELETE <key>") + "           remove a key")
+			fmt.Println(blue("SAVE") + "                   persist data to disk")
+			fmt.Println(blue("HELP") + "                   show this help")
+			fmt.Println(blue("EXIT") + "                   exit the CLI")
 			continue
 		}
 

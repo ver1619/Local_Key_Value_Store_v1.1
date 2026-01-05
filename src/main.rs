@@ -23,6 +23,8 @@ const WAL_FILE: &str = "data.wal";
 const ADDR: &str = "127.0.0.1:4000";
 const MAX_CLIENTS: usize = 4;
 
+//KV server
+
 fn handle_client(
     stream: TcpStream,
     store: Arc<RwLock<Store>>,
@@ -118,7 +120,7 @@ fn main() {
                 if current >= MAX_CLIENTS {
                     let _ = stream.write_all(b"SERVER IS BUSY\n\n");
                     let _ = stream.flush();
-                    drop(stream); // REJECT
+                    drop(stream); // REJECT connection if max clients are reached(4)
                     continue;
                 }
 
@@ -145,5 +147,5 @@ fn main() {
         let _ = wal.flush();
     }
 
-    println!("Server stopped cleanly."); //SERVER STOPPED 
+    println!("Server stopped cleanly."); //SERVER STOPPED when Ctrl-C is pressed
 }
