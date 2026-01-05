@@ -116,7 +116,7 @@ fn main() {
                 let current = active_clients.load(Ordering::SeqCst);
 
                 if current >= MAX_CLIENTS {
-                    let _ = stream.write_all(b"ERR server busy: too many connections\n\n");
+                    let _ = stream.write_all(b"ERR server busy: too many connections[max 4]\n\n");
                     continue;
                 }
 
