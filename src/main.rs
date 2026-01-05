@@ -49,7 +49,7 @@ fn handle_client(
         }
 
         let response = match parse_command(line) {
-            Err(e) => format!("{e}\n"),
+            Err(e) => format!("{e}\n\n"),
             Ok(cmd) => {
                 let mut store = store.write().unwrap();
                 let mut wal = wal.write().unwrap();
@@ -116,7 +116,9 @@ fn main() {
                 let current = active_clients.load(Ordering::SeqCst);
 
                 if current >= MAX_CLIENTS {
-                    let _ = stream.write_all(b"ERR server busy: too many connections[max 4]\n\n");
+                    let _ = stream.write_all(b"SERVER IS BUSY\n\n");
+                    let _ = stream.flush();
+                    drop(stream); // hard reject
                     continue;
                 }
 

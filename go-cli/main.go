@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net"
 	"strings"
+	"time"
 
 	"github.com/chzyer/readline"
 )
@@ -13,18 +14,30 @@ const SERVER_ADDR = "127.0.0.1:4000"
 
 func main() {
 	conn, err := net.Dial("tcp", SERVER_ADDR)
-	connected := err == nil
-
-	var reader *bufio.Reader
-	var writer *bufio.Writer
-
-	if connected {
-		defer conn.Close()
-		reader = bufio.NewReader(conn)
-		writer = bufio.NewWriter(conn)
+	if err != nil {
+		fmt.Println(red("error: cannot connect to server"))
+		return
 	}
+	defer conn.Close()
 
-	rl, err := readline.New(prompt(connected))
+	reader := bufio.NewReader(conn)
+	writer := bufio.NewWriter(conn)
+
+	// ---- Detect SERVER IS BUSY (non-blocking) ----
+	_ = conn.SetReadDeadline(time.Now().Add(50 * time.Millisecond))
+	line, err := reader.ReadString('\n')
+	_ = conn.SetReadDeadline(time.Time{}) // clear deadline
+
+	if err == nil {
+		line = strings.TrimSpace(line)
+		if line == "SERVER IS BUSY" {
+			fmt.Println(red("SERVER IS BUSY"))
+			return
+		}
+	}
+	// --------------------------------------------
+
+	rl, err := readline.New(prompt(true))
 	if err != nil {
 		fmt.Println("error: failed to start CLI")
 		return
@@ -35,20 +48,19 @@ func main() {
 	fmt.Println("Type HELP for available commands")
 
 	for {
-		line, err := rl.Readline()
+		input, err := rl.Readline()
 		if err != nil {
 			fmt.Println("bye")
 			return
 		}
 
-		input := strings.TrimSpace(line)
+		input = strings.TrimSpace(input)
 		if input == "" {
 			continue
 		}
 
 		upper := strings.ToUpper(input)
 
-		// CLI commands
 		if upper == "EXIT" {
 			fmt.Println("bye")
 			return
@@ -62,14 +74,6 @@ func main() {
 		cmd, err := parseCommand(input)
 		if err != nil {
 			fmt.Println(red("error: " + err.Error()))
-			continue
-		}
-
-		parts := strings.Fields(input)
-		fmt.Println(blue(parts[0]) + input[len(parts[0]):])
-
-		if !connected {
-			fmt.Println(red("error: not connected to server"))
 			continue
 		}
 
