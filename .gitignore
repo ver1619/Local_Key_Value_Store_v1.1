@@ -1,0 +1,15 @@
+#Rust
+/target
+Cargo.lock
+
+#Go
+/go-cli/go.sum
+
+#Runtime Data
+data.json
+data.wal
+
+#OS / Editor
+.DS_Store
+.idea/
+.vscode/
